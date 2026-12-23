@@ -8,7 +8,7 @@ import net.minecraft.core.registries.Registries;
 //? if >=1.21.2 {
 import net.minecraft.resources.Identifier;
 //?} else {
-/*import net.minecraft.resources.ResourceLocation;
+/*import net.minecraft.resources.Identifier;
 *///? }
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
@@ -18,10 +18,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 //? if >=1.21.2 && < 26.3 {
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-//?} else if >= 26.3 {
-/*import net.minecraft.world.level.levelgen.feature.Feature;
-*///? } else {
+/*import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+*///?} else if >= 26.3 {
+import net.minecraft.world.level.levelgen.feature.Feature;
+//? } else {
 /*import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 *///?}
 import net.minecraft.world.phys.AABB;
@@ -33,24 +33,24 @@ import org.jetbrains.annotations.Nullable;
 public class Helpers {
     public static ResourceKey<
             //? if < 26.3 {
-            ConfiguredFeature<?, ?>
-            //? } else {
-            /*Feature
-            *///? }
+            /*ConfiguredFeature<?, ?>
+            *///? } else {
+            Feature
+            //? }
             > configuredFeatureOf(String namespace, String id) {
         //? if >=1.21.2 {
         return ResourceKey.create(
                 //? if < 26.3 {
-                Registries.CONFIGURED_FEATURE,
-                //? } else {
-                /*Registries.FEATURE,
-                *///? }
+                /*Registries.CONFIGURED_FEATURE,
+                *///? } else {
+                Registries.FEATURE,
+                //? }
                 Identifier.fromNamespaceAndPath(namespace, id)
         );
         //?} else {
         /*return ResourceKey.create(
                 Registries.CONFIGURED_FEATURE,
-                ResourceLocation.fromNamespaceAndPath(namespace, id)
+                Identifier.fromNamespaceAndPath(namespace, id)
         );
         *///?}
     }

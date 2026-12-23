@@ -8,7 +8,7 @@ import net.minecraft.data.PackOutput;
 //? if >=26.1 {
 import net.minecraft.resources.Identifier;
 //? } else {
-/*import net.minecraft.resources.ResourceLocation;
+/*import net.minecraft.resources.Identifier;
 *///? }
 
 import java.nio.file.Path;
@@ -30,7 +30,7 @@ public abstract class CobblegenDataProvider implements DataProvider {
     //? if >= 26.1 {
     protected abstract void addCobblegen(BiConsumer<Identifier, CobbleGen> exporter, HolderLookup.Provider registries);
     //? } else {
-    /*protected abstract void addCobblegen(BiConsumer<ResourceLocation, CobbleGen> exporter, HolderLookup.Provider registries);
+    /*protected abstract void addCobblegen(BiConsumer<Identifier, CobbleGen> exporter, HolderLookup.Provider registries);
     *///? }
 
     @Override

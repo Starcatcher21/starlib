@@ -8,8 +8,12 @@ plugins {
 
 loom {
     version = project.mod.version
-    enableTransitiveAccessWideners = false
+    enableTransitiveAccessWideners = true
+    runs.named("client") {
+        programArgs("--uuid", "00000000-0000-0000-0000-000000000000")
+    }
 }
+
 
 modSettings {
     clientOptions {
@@ -45,7 +49,8 @@ java {
         stonecutter.current.project.startsWith("26.1.2") -> 25
         stonecutter.current.project.startsWith("26.2") -> 25
         stonecutter.current.project.startsWith("26.3") -> 25
-        // Fallback (should not normally be hit)
+        stonecutter.current.project.startsWith("26.4") -> 25
+        stonecutter.current.project.startsWith("26.4.1") -> 25
         else -> 21
     }
     toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))

@@ -10,7 +10,7 @@ import net.minecraft.data.PackOutput;
 //? if >=26.1 {
 import net.minecraft.resources.Identifier;
 //? } else {
-/*import net.minecraft.resources.ResourceLocation;
+/*import net.minecraft.resources.Identifier;
 *///? }
 
 import java.nio.file.Path;
@@ -31,7 +31,7 @@ public class FallingObjectDataProvider implements DataProvider {
     //? if >= 26.1 {
     protected void addFallingObject(BiConsumer<Identifier, FallingObject> exporter, HolderLookup.Provider registries) {}
     //? } else {
-    /*protected void addFallingObject(BiConsumer<ResourceLocation, FallingObject> exporter, HolderLookup.Provider registries) {}
+    /*protected void addFallingObject(BiConsumer<Identifier, FallingObject> exporter, HolderLookup.Provider registries) {}
     *///? }
 
     @Override

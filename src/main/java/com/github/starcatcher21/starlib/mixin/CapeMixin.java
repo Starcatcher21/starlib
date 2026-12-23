@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 //? if >=1.21.1 <26.1 {
-/*import net.minecraft.resources.ResourceLocation;
+/*import net.minecraft.resources.Identifier;
 import net.minecraft.client.renderer.RenderType;
  *///?} else if >=26.1 {
 import net.minecraft.world.entity.player.PlayerSkin;
@@ -46,7 +46,7 @@ public abstract class CapeMixin {
                     target = "Lnet/minecraft/client/renderer/RenderType;entitySolid(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType;"
             )
     )
-    private RenderType enableCapeTransparency(ResourceLocation texture) {
+    private RenderType enableCapeTransparency(Identifier texture) {
         return RenderType.entityTranslucent(texture);
     }
     *///?} else if >=26.1 {
@@ -81,8 +81,8 @@ public abstract class CapeMixin {
                             OverlayTexture.NO_OVERLAY,
                             playerEntityRenderState.outlineColor
                             //? if < 26.3 {
-                            , null
-                            //? }
+                            /*, null
+                            *///? }
                     );
                     matrixStack.popPose();
                 }

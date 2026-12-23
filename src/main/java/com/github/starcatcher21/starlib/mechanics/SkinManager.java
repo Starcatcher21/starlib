@@ -14,7 +14,7 @@ import net.minecraft.world.entity.player.PlayerSkin;
 /*import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.resources.PlayerSkin;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 *///? }
 
 import java.io.IOException;
@@ -73,8 +73,8 @@ public class SkinManager {
         Identifier skinIdentifier = Identifier.fromNamespaceAndPath(Starlib.MOD_ID, "skins/" + uuid.toLowerCase());
         Identifier capeIdentifier = Identifier.fromNamespaceAndPath(Starlib.MOD_ID, "capes/" + uuid.toLowerCase());
         //? } else {
-        /*ResourceLocation skinIdentifier = ResourceLocation.fromNamespaceAndPath(Starlib.MOD_ID, "skins/" + uuid.toLowerCase());
-        ResourceLocation capeIdentifier = ResourceLocation.fromNamespaceAndPath(Starlib.MOD_ID, "capes/" + uuid.toLowerCase());
+        /*Identifier skinIdentifier = Identifier.fromNamespaceAndPath(Starlib.MOD_ID, "skins/" + uuid.toLowerCase());
+        Identifier capeIdentifier = Identifier.fromNamespaceAndPath(Starlib.MOD_ID, "capes/" + uuid.toLowerCase());
         *///? }
 
         //? if >= 26.1 {
@@ -89,8 +89,8 @@ public class SkinManager {
                 CompletableFuture.completedFuture(null);
         PlayerModelType model = (entry.model == 1) ? PlayerModelType.SLIM : PlayerModelType.WIDE;
         //? } else {
-        /*ResourceLocation skinTexture = skinIdentifier;
-        ResourceLocation capeTexture = capeIdentifier;
+        /*Identifier skinTexture = skinIdentifier;
+        Identifier capeTexture = capeIdentifier;
 
         try {
             Path skinFile = cacheDir.resolve(uuid + "_skin.png");

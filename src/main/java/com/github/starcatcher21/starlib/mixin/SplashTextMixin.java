@@ -22,7 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 //? } else {
-/*import net.minecraft.resources.ResourceLocation;
+/*import net.minecraft.resources.Identifier;
 *///? }
 
 @Mixin(SplashManager.class)
@@ -64,7 +64,7 @@ public class SplashTextMixin {
     //? } else {
     /*@Shadow
     @Final
-    private static ResourceLocation SPLASHES_LOCATION;
+    private static Identifier SPLASHES_LOCATION;
 
     @Inject(method = "prepare(Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)Ljava/util/List;", at = @At("HEAD"), cancellable = true)
     private static void CustomSplashes(final ResourceManager manager, final ProfilerFiller profiler, CallbackInfoReturnable<List<String>> cir) {

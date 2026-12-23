@@ -1,1 +1,1 @@
-- 26.1 and 26.1.1 support
+- definitly fixed 26.1 block item creation
