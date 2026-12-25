@@ -3,7 +3,6 @@ package com.github.starcatcher21.starlib.helpers;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -114,7 +113,7 @@ public class BlockItem extends Item {
                     //? if < 26.4 {
                     /*SoundType soundType = placedState.getSoundType();
                     *///? } else {
-                    var soundType = placedState.getSounds(level, pos, player);
+                    var soundType = placedState.getSounds(level);
                     //? }
                     level.playSound(player, pos, this.getPlaceSound(placedState), SoundSource.BLOCKS, (
                             //? if < 26.4 {

@@ -23,9 +23,3 @@ versionRange = "[${minecraftVersionVirtual},)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.${id}]]
-modId="architectury"
-type="required"
-versionRange="[13,)"
-ordering="NONE"
-side="BOTH"

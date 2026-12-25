@@ -8,7 +8,7 @@ plugins {
 
 loom {
     version = project.mod.version
-    enableTransitiveAccessWideners = true
+    enableTransitiveAccessWideners = false
     runs.named("client") {
         programArgs("--uuid", "00000000-0000-0000-0000-000000000000")
     }
@@ -58,16 +58,8 @@ java {
 
 
 dependencies {
-    val archApiVersion = project.mod.prop("architectury_api_version")
-
-    when {
-        project.mod.isFabric -> {
-            implementation("dev.architectury:architectury-fabric:$archApiVersion")
-            api("teamreborn:energy:${project.mod.prop("energy")}")
-        }
-        stonecutter.current.project.endsWith("-neoforge") -> {
-            implementation("dev.architectury:architectury-neoforge:$archApiVersion")
-        }
+    if (project.mod.isFabric) {
+        api("teamreborn:energy:${project.mod.prop("energy")}")
     }
 }
 
@@ -125,13 +117,6 @@ publisher {
         modrinthDepends { required("fabric-api") }
         curseDepends { required("fabric-api") }
     }
-    modrinthDepends {
-        required("architectury-api")
-    }
-    curseDepends {
-        required("architectury-api")
-    }
-
     gameVersions.set(listOf(mcVersion))
     changelog.set(rootProject.file("CHANGELOG.md").takeIf { it.exists() }?.readText() ?: "No changelog provided.")
     loaders.set(listOf(loader))

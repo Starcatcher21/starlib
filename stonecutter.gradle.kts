@@ -22,5 +22,5 @@ tasks.register("publishAll") {
     dependsOn(stonecutter.versions.map { ":${it.project}:publishMod" })
 }
 
-stonecutter active "26.4-neoforge" /* [SC] DO NOT EDIT */
+stonecutter active "26.4.1-neoforge" /* [SC] DO NOT EDIT */
 

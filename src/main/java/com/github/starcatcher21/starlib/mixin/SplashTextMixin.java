@@ -59,6 +59,7 @@ public class SplashTextMixin {
         og.add(Component.literal("Shine so bright they always do").withStyle(STAR_STYLE));
         og.add(Component.literal("Carnival of Carnage").withStyle(BLOOD_STYLE));
         og.add(Component.literal("Bloody Eyes Looking For You").withStyle(BLOOD_STYLE));
+        og.add(Component.literal("Gwipping at Trian").withStyle(DEFAULT_STYLE));
         cir.setReturnValue(og);
     }
     //? } else {
