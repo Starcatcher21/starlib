@@ -1,4 +1,4 @@
-package com.github.starcatcher21.starlib.blockitems;
+package com.github.starcatcher21.starlib.registries;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;

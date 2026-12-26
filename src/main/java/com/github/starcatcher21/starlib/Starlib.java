@@ -4,11 +4,11 @@ import com.github.starcatcher21.starlib.mechanics.Generators.CobbleGen;
 import com.github.starcatcher21.starlib.mechanics.star.FallingObject;
 import com.github.starcatcher21.starlib.mechanics.star.FallingObjectsList;
 //? if fabric {
-/*import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-*///? } else if neoforge {
-import net.neoforged.neoforge.common.NeoForge;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+//? } else if neoforge {
+/*import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
-//? }
+*///? }
 import net.minecraft.core.Registry;
 import net.minecraft.server.MinecraftServer;
 import org.slf4j.Logger;
@@ -20,10 +20,10 @@ public class Starlib {
 
     public static void init() {
         //? if fabric {
-        /*ServerLifecycleEvents.SERVER_STARTED.register(Starlib::onServerStarted);
-        *///? } else if neoforge {
-        NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> onServerStarted(event.getServer()));
-        //? }
+        ServerLifecycleEvents.SERVER_STARTED.register(Starlib::onServerStarted);
+        //? } else if neoforge {
+        /*NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> onServerStarted(event.getServer()));
+        *///? }
     }
 
     private static void onServerStarted(MinecraftServer server) {

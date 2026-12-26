@@ -1,4 +1,4 @@
-package com.github.starcatcher21.starlib.blockitems;
+package com.github.starcatcher21.starlib.properties;
 
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;

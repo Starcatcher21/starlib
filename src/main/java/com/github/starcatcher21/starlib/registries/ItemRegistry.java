@@ -1,4 +1,4 @@
-package com.github.starcatcher21.starlib.blockitems;
+package com.github.starcatcher21.starlib.registries;
 
 import com.github.starcatcher21.starlib.helpers.BlockItem;
 import net.minecraft.core.registries.Registries;

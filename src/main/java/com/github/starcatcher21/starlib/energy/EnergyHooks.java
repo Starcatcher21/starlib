@@ -4,19 +4,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 //? if neoforge {
-import net.neoforged.neoforge.capabilities.Capabilities;
+/*import net.neoforged.neoforge.capabilities.Capabilities;
 //? if >= 26.1 {
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 //?} else {
-/*import net.neoforged.neoforge.energy.IEnergyStorage;
- *///?}
-//? } else {
-/*import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+/^import net.neoforged.neoforge.energy.IEnergyStorage;
+ ^///?}
+*///? } else {
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import team.reborn.energy.api.EnergyStorage;
-*///? }
+//? }
 
 public class EnergyHooks {
 
@@ -27,7 +27,7 @@ public class EnergyHooks {
                                   ModEnergyStorage source, long maxAmount) {
 
         //? if neoforge {
-        //? if >= 26.1 {
+        /*//? if >= 26.1 {
         EnergyHandler targetHandler = level.getCapability(
                 Capabilities.Energy.BLOCK,
                 pos.relative(direction),
@@ -48,7 +48,7 @@ public class EnergyHooks {
         }
         return inserted;
         //?} else {
-        /*IEnergyStorage target = level.getCapability(
+        /^IEnergyStorage target = level.getCapability(
                 Capabilities.EnergyStorage.BLOCK,
                 pos.relative(direction),
                 direction.getOpposite());
@@ -64,9 +64,9 @@ public class EnergyHooks {
         int extracted = (int) source.extractEnergy(accepted, false);
         int inserted = target.receiveEnergy(extracted, false);
         return inserted;
-        *///?}
-        //? } else {
-        /*EnergyStorage target = EnergyStorage.SIDED.find(
+        ^///?}
+        *///? } else {
+        EnergyStorage target = EnergyStorage.SIDED.find(
                 level, pos.relative(direction), direction.getOpposite());
         if (target == null) return 0;
 
@@ -82,7 +82,7 @@ public class EnergyHooks {
             }
         }
         return 0;
-        *///? }
+        //? }
     }
 
     /* ================================================================ */
@@ -90,21 +90,21 @@ public class EnergyHooks {
     /* ================================================================ */
     public static boolean hasEnergyCapability(Level level, BlockPos pos, Direction side) {
         //? if neoforge {
-        //? if >= 26.1 {
+        /*//? if >= 26.1 {
         return level.getCapability(Capabilities.Energy.BLOCK, pos, side) != null;
         //?} else {
-        /*return level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side) != null;
-         *///?}
-        //? } else {
-        /*return EnergyStorage.SIDED.find(level, pos, side) != null;
-         *///? }
+        /^return level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side) != null;
+         ^///?}
+        *///? } else {
+        return EnergyStorage.SIDED.find(level, pos, side) != null;
+         //? }
     }
 
     /* ================================================================ */
     /* Capability adapters                                              */
     /* ================================================================ */
     //? if neoforge {
-    //? if >= 26.1 {
+    /*//? if >= 26.1 {
     public static EnergyHandler adapt(ModEnergyStorage storage) {
         return new EnergyHandler() {
             @Override public long getCapacityAsLong() { return storage.getCapacity(); }
@@ -118,7 +118,7 @@ public class EnergyHooks {
         };
     }
     //?} else {
-    /*public static IEnergyStorage adapt(ModEnergyStorage storage) {
+    /^public static IEnergyStorage adapt(ModEnergyStorage storage) {
         return new IEnergyStorage() {
             @Override public int receiveEnergy(int maxReceive, boolean simulate) {
                 return (int) storage.receiveEnergy(maxReceive, simulate);
@@ -132,9 +132,9 @@ public class EnergyHooks {
             @Override public boolean canReceive()     { return true; }
         };
     }
-    *///?}
-    //? } else {
-    /*public static EnergyStorage adapt(ModEnergyStorage storage) {
+    ^///?}
+    *///? } else {
+    public static EnergyStorage adapt(ModEnergyStorage storage) {
         return new EnergyStorage() {
             @Override
             public long insert(long maxAmount, TransactionContext transaction) {
@@ -158,5 +158,5 @@ public class EnergyHooks {
             @Override public long getCapacity() { return storage.getCapacity(); }
         };
     }
-    *///? }
+    //? }
 }

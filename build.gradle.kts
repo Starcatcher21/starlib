@@ -63,6 +63,14 @@ dependencies {
     }
 }
 
+if (stonecutter.current.project.endsWith("-neoforge")) {
+    tasks.named<Jar>("jar") {
+        doFirst {
+            delete(archiveFile.get().asFile)
+        }
+    }
+}
+
 val modVersion = project.version.toString()
 val mcVersion2 = stonecutter.current.version
 val loaderName = stonecutter.current.project.substringAfterLast('-', stonecutter.current.project)

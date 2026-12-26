@@ -1,1 +1,2 @@
-- definitly fixed 26.1 block item creation
+- Getting rid of architecutry api for better working
+- Common blockProperties
