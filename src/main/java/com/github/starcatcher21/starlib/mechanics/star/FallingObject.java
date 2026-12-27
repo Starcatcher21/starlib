@@ -129,10 +129,10 @@ public class FallingObject {
             serverWorld.addFreshEntity(entity);
             serverWorld.playSound(null, X, Y, Z,
                     //? if < 26.4 {
-                    /*SoundEvents.BAMBOO_FALL,
-                    *///? } else {
-                    SoundEvents.BAMBOO_WOOD.fallSound().get(),
-                    //? }
+                    SoundEvents.BAMBOO_FALL,
+                    //? } else {
+                    /*SoundEvents.BAMBOO_WOOD.fallSound().get(),
+                    *///? }
                     SoundSource.AMBIENT, 1.0f, 1.0f);
         }
     }

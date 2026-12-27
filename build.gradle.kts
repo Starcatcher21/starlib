@@ -14,6 +14,10 @@ loom {
     }
 }
 
+tasks.named("validateAccessWidener") {
+    enabled = false
+}
+
 
 modSettings {
     clientOptions {

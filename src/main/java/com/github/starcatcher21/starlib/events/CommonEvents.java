@@ -8,19 +8,19 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
 //? if neoforge {
-/*import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-*///? }
+//? }
 
 //? if fabric {
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+/*import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-//? }
+*///? }
 
 public final class CommonEvents {
 
@@ -60,19 +60,19 @@ public final class CommonEvents {
 
     public static void init(
             //? if neoforge {
-            /*IEventBus modBus
-            *///? }
+            IEventBus modBus
+            //? }
     ) {
         //? if neoforge {
-        /*modBus.addListener(CommonEvents::onCommonSetup);
+        modBus.addListener(CommonEvents::onCommonSetup);
         NeoForge.EVENT_BUS.addListener(CommonEvents::onServerAboutToStartEvent);
         NeoForge.EVENT_BUS.addListener(CommonEvents::onServerStartedEvent);
         NeoForge.EVENT_BUS.addListener(CommonEvents::onLevelTickPostEvent);
         NeoForge.EVENT_BUS.addListener(CommonEvents::onServerTickPostEvent);
-        *///? }
+        //? }
 
         //? if fabric {
-        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+        /*ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             fireSetup();
             for (var l : ABOUT_TO_START) l.accept(server);
         });
@@ -82,14 +82,14 @@ public final class CommonEvents {
         //? if >= 26.1 {
         ServerTickEvents.END_LEVEL_TICK.register(serverLevel -> {
         //?} else {
-        /*ServerTickEvents.END_WORLD_TICK.register(serverLevel -> {
-        *///?}
+        /^ServerTickEvents.END_WORLD_TICK.register(serverLevel -> {
+        ^///?}
             for (var l : LEVEL_TICK_POST) l.accept(serverLevel);
         });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (var l : SERVER_TICK_POST) l.accept(server);
         });
-        //?}
+        *///?}
     }
 
     private static void fireSetup() {
@@ -100,7 +100,7 @@ public final class CommonEvents {
     }
 
     //? if neoforge {
-    /*private static void onCommonSetup(FMLCommonSetupEvent event) {
+    private static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(CommonEvents::fireSetup);
     }
 
@@ -121,5 +121,5 @@ public final class CommonEvents {
     private static void onServerTickPostEvent(ServerTickEvent.Post event) {
         for (var l : SERVER_TICK_POST) l.accept(event.getServer());
     }
-    *///?}
+    //?}
 }

@@ -14,17 +14,17 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
 //? if neoforge {
-/*import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-*///? }
+//? }
 
 //? if neoforge && < 26.4 {
-/*import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-*///? }
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+//? }
 
 //? if neoforge && >= 26.4 {
 /*import net.neoforged.neoforge.registries.RegisterEvent;
@@ -32,8 +32,8 @@ import net.minecraft.client.core.registries.ClientRegistries;
 *///? }
 
 //? if fabric {
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-//? }
+/*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+*///? }
 
 //? if fabric && < 26.4 {
 /*import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -43,11 +43,11 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 *///? }
 
 //? if fabric && >= 26.4 {
-import net.minecraft.client.renderer.entity.EntityRenderers;
+/*import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.core.registries.ClientRegistries;
-//? }
+*///? }
 
 public final class CommonClientEvents {
     private CommonClientEvents() {}
@@ -57,9 +57,9 @@ public final class CommonClientEvents {
     private static boolean setupFired = false;
 
     //? if neoforge && < 26.4 {
-    /*private static final List<Consumer<EntityRenderersEvent.RegisterRenderers>> NEO_RENDERERS =
+    private static final List<Consumer<EntityRenderersEvent.RegisterRenderers>> NEO_RENDERERS =
             new CopyOnWriteArrayList<>();
-    *///? }
+    //? }
     //? if fabric && < 26.4 {
     /*private static final List<Runnable> FABRIC_RENDERERS = new CopyOnWriteArrayList<>();
      *///? }
@@ -103,7 +103,7 @@ public final class CommonClientEvents {
     *///? }
 
     //? if neoforge && < 26.4 {
-    /*public static <T extends Entity> void registerEntityRenderer(
+    public static <T extends Entity> void registerEntityRenderer(
             RegistryEntry<EntityType<T>> entityType, EntityRendererProvider<T> provider) {
         NEO_RENDERERS.add(event -> event.registerEntityRenderer(entityType.get(), provider));
     }
@@ -116,10 +116,10 @@ public final class CommonClientEvents {
                     > provider) {
         NEO_RENDERERS.add(event -> event.registerBlockEntityRenderer(blockEntityType.get(), provider));
     }
-    *///? }
+    //? }
 
     //? if fabric && >= 26.4 {
-    public static <T extends Entity> void registerEntityRenderer(
+    /*public static <T extends Entity> void registerEntityRenderer(
             RegistryEntry<EntityType<T>> entityType, EntityRendererProvider<T> factory) {
         EntityRenderers.register(
                 (net.minecraft.core.WritableRegistry<EntityRendererProvider<?>>)
@@ -134,7 +134,7 @@ public final class CommonClientEvents {
                         ClientRegistries.BLOCK_ENTITY_RENDERER,
                 blockEntityType.get(), factory);
     }
-    //? }
+    *///? }
 
     //? if fabric && < 26.4 {
     
@@ -151,32 +151,32 @@ public final class CommonClientEvents {
 
     public static void init(
             //? if neoforge {
-            /*IEventBus modBus
-            *///? }
+            IEventBus modBus
+            //? }
     ) {
         //? if neoforge && < 26.4 {
-        /*modBus.addListener(CommonClientEvents::onNeoClientSetup);
+        modBus.addListener(CommonClientEvents::onNeoClientSetup);
         modBus.addListener(CommonClientEvents::onNeoRegisterRenderers);
-        *///? }
+        //? }
         //? if neoforge && >= 26.4 {
         /*modBus.addListener(CommonClientEvents::onNeoClientSetup);
         modBus.addListener(CommonClientEvents::onNeoRegisterEvent);
         *///? }
 
         //? if neoforge {
-        /*// ClientTickEvent.Post 在所有 NeoForge 版本中都通过 NeoForge.EVENT_BUS 监听
+        // ClientTickEvent.Post 在所有 NeoForge 版本中都通过 NeoForge.EVENT_BUS 监听
         NeoForge.EVENT_BUS.addListener(CommonClientEvents::onNeoClientTickEnd);
-        *///? }
+        //? }
 
         //? if fabric {
-        // Fabric：init 在 onInitializeClient 内调用，渲染器队列直接刷出
+        /*// Fabric：init 在 onInitializeClient 内调用，渲染器队列直接刷出
         //? if < 26.4 {
-        /*for (var r : FABRIC_RENDERERS) r.run();
+        for (var r : FABRIC_RENDERERS) r.run();
         FABRIC_RENDERERS.clear();
-        *///? }
+        //? }
         ClientTickEvents.END_CLIENT_TICK.register(CommonClientEvents::onFabricClientTickEnd);
         fireSetup();
-        //? }
+        *///? }
     }
 
     private static void fireSetup() {
@@ -187,21 +187,21 @@ public final class CommonClientEvents {
     }
 
     //? if neoforge {
-    /*private static void onNeoClientSetup(FMLClientSetupEvent event) {
+    private static void onNeoClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(CommonClientEvents::fireSetup);
     }
 
     private static void onNeoClientTickEnd(ClientTickEvent.Post event) {
         for (var l : CLIENT_TICK_END) l.accept(Minecraft.getInstance());
     }
-    *///? }
+    //? }
 
     //? if neoforge && < 26.4 {
-    /*private static void onNeoRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    private static void onNeoRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         for (var l : NEO_RENDERERS) l.accept(event);
         NEO_RENDERERS.clear();
     }
-    *///? }
+    //? }
 
     //? if neoforge && >= 26.4 {
     /*private static void onNeoRegisterEvent(RegisterEvent event) {
@@ -211,8 +211,8 @@ public final class CommonClientEvents {
     *///? }
 
     //? if fabric {
-    private static void onFabricClientTickEnd(Minecraft client) {
+    /*private static void onFabricClientTickEnd(Minecraft client) {
         for (var l : CLIENT_TICK_END) l.accept(client);
     }
-    //? }
+    *///? }
 }

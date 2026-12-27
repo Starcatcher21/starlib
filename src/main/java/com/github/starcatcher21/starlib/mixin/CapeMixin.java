@@ -81,8 +81,8 @@ public abstract class CapeMixin {
                             OverlayTexture.NO_OVERLAY,
                             playerEntityRenderState.outlineColor
                             //? if < 26.3 {
-                            /*, null
-                            *///? }
+                            , null
+                            //? }
                     );
                     matrixStack.popPose();
                 }

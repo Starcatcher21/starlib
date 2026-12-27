@@ -1,2 +1,2 @@
-- Getting rid of architecutry api for better working
-- Common blockProperties
+- Entity attribute Registry
+- Game rule Registry Boolean

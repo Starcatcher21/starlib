@@ -24,8 +24,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 //? if < 26.4 {
-/*import net.minecraft.world.level.block.SoundType;
-*///? } else {
+import net.minecraft.world.level.block.SoundType;
+//? } else {
 //? }
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -111,22 +111,22 @@ public class BlockItem extends Item {
                     }
 
                     //? if < 26.4 {
-                    /*SoundType soundType = placedState.getSoundType();
-                    *///? } else {
-                    var soundType = placedState.getSounds(level);
-                    //? }
+                    SoundType soundType = placedState.getSoundType();
+                    //? } else {
+                    /*var soundType = placedState.getSounds(level);
+                    *///? }
                     level.playSound(player, pos, this.getPlaceSound(placedState), SoundSource.BLOCKS, (
                             //? if < 26.4 {
-                            /*soundType.getVolume()
-                            *///? } else {
-                            soundType.volume()
-                            //? }
+                            soundType.getVolume()
+                            //? } else {
+                            /*soundType.volume()
+                            *///? }
                                     + 1.0F) / 2.0F,
                             //? if < 26.4 {
-                            /*soundType.getPitch()
-                            *///? } else {
-                            soundType.pitch()
-                            //? }
+                            soundType.getPitch()
+                            //? } else {
+                            /*soundType.pitch()
+                            *///? }
                                     * 0.8F);
                     level.gameEvent(GameEvent.BLOCK_PLACE, pos, Context.of(player, placedState));
                     itemStack.consume(1, player);
@@ -138,10 +138,10 @@ public class BlockItem extends Item {
 
     protected SoundEvent getPlaceSound(final BlockState blockState) {
         //? if < 26.4 {
-        /*return blockState.getSoundType().getPlaceSound();
-        *///? } else {
-        return null;
-        //? }
+        return blockState.getSoundType().getPlaceSound();
+        //? } else {
+        /*return null;
+        *///? }
     }
 
     public @Nullable BlockPlaceContext updatePlacementContext(final BlockPlaceContext context) {
